@@ -31,6 +31,9 @@
                 }
 
                 html, body { height: 100%; margin: 0; background: #fff; }
+                /* shown inside another page (the count site): no title bar or footer, that page has its own */
+                .embedded .topbar, .embedded .footerbar { display: none; }
+                .embedded .app { grid-template-rows: auto minmax(0, 1fr); }
                 body { font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color: var(--text); overflow: hidden; }
 
                 .app {
@@ -546,6 +549,7 @@
     </div>
 
     <script>
+        if (window.self !== window.top) document.documentElement.classList.add('embedded');
         // Info modal behavior (matches other CBC pages)
         const infoBtnEl = document.getElementById('infoBtn');
         const infoModalEl = document.getElementById('infoModal');
