@@ -50,6 +50,9 @@ async function main() {
 
   await copyFile(indexHtml, path.join(DIST, 'index.html'));
 
+  const fontsDir = path.join(ROOT, 'fonts');
+  if (await exists(fontsDir)) await copyDir(fontsDir, path.join(DIST, 'fonts'));
+
   const dataDir = path.join(ROOT, 'data');
   if (await exists(dataDir)) {
     const dstDataDir = path.join(DIST, 'data');
